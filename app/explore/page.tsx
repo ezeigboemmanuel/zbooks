@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import axios from "axios";
 import { Funnel, Loader2 } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 
 const popularGenres = [
   "All",
@@ -21,7 +21,7 @@ const popularGenres = [
   "Fantasy",
 ];
 
-const ExplorePage = () => {
+const ExploreContent = () => {
   const searchParams = useSearchParams();
   const [selectedGenre, setSelectedGenre] = useState(() => {
     const gp = searchParams.get("genre");
@@ -105,6 +105,20 @@ const ExplorePage = () => {
         </div>
       )}
     </div>
+  );
+};
+
+const ExplorePage = () => {
+  return (
+    <Suspense
+      fallback={
+        <div className="py-5 px-5 min-h-32 flex items-center justify-center">
+          <Loader2 className="animate-spin mr-1" /> Loading...
+        </div>
+      }
+    >
+      <ExploreContent />
+    </Suspense>
   );
 };
 
